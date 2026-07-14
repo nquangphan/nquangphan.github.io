@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phan Nhật Quang — Senior Flutter Developer</title>
+<meta name="description" content="Phan Nhật Quang — Senior Flutter Developer & Mobile Team Lead. 10+ years building cross-platform apps for banking, fintech, and games." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#EDEFF6;
+    --surface:#FFFFFF;
+    --surface-2:#F5F6FB;
+    --ink:#111420;
+    --muted:#6A7385;
+    --muted-dim:#98A0B2;
+    --line:#E3E6F0;
+    --accent:#5B5BF0;
+    --accent-2:#37A6FF;
+    --grad:linear-gradient(135deg,#6D5DF6 0%,#37A6FF 100%);
+    --shadow:0 18px 44px -20px rgba(45,52,90,.42);
+    --shadow-sm:0 6px 18px -10px rgba(45,52,90,.28);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-bottom:96px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(560px 420px at 88% -8%, rgba(93,109,246,.16), transparent 62%),
+      radial-gradient(520px 420px at 2% 4%, rgba(55,166,255,.13), transparent 60%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;line-height:1.12;letter-spacing:-.01em}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+  /* ===== HERO ===== */
+  .hero{padding:56px 0 30px}
+  .hero-grid{display:grid;grid-template-columns:1fr 320px;gap:48px;align-items:center}
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .phone-col{order:-1;justify-self:center}
+  }
+  .intro{opacity:0;transform:translateY(16px);animation:rise .8s .05s forwards cubic-bezier(.2,.7,.2,1)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .intro h1{font-size:clamp(2.5rem,6vw,4rem);margin:14px 0 10px}
+  .intro .role{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--ink)}
+  .intro .role .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .intro p{color:var(--muted);font-size:1.04rem;max-width:42ch;margin:18px 0 26px}
+  .intro p b{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:14px;font-weight:600;font-size:.94rem;font-family:"Plus Jakarta Sans",sans-serif;transition:transform .18s,box-shadow .18s}
+  .btn svg{width:17px;height:17px}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 26px -12px rgba(93,109,246,.9)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 32px -12px rgba(93,109,246,.9)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{transform:translateY(-2px)}
+
+  /* ===== PHONE MOCKUP ===== */
+  .phone-col{display:flex;justify-content:center}
+  .phone{
+    width:300px;height:610px;border-radius:46px;
+    background:#0B0E17;padding:12px;position:relative;
+    box-shadow:var(--shadow), inset 0 0 0 2px rgba(255,255,255,.06);
+    opacity:0;transform:translateY(20px) scale(.98);
+    animation:rise .9s .15s forwards cubic-bezier(.2,.7,.2,1);
+  }
+  .phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#0B0E17;border-radius:0 0 18px 18px;z-index:6}
+  .screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--surface)}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 6px;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--ink);position:relative;z-index:5}
+  .statusbar .icons{display:flex;gap:5px;align-items:center}
+  .statusbar .icons svg{width:15px;height:15px}
+
+  .slides{position:relative;height:calc(100% - 34px)}
+  .slide{position:absolute;inset:0;padding:14px 18px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;pointer-events:none;overflow:hidden}
+  .slide.active{opacity:1;transform:none;pointer-events:auto}
+
+  .avatar{width:66px;height:66px;border-radius:22px;background:var(--grad);display:grid;place-items:center;color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.5rem;box-shadow:var(--shadow-sm)}
+  .s-name{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:1.15rem;margin-top:12px}
+  .s-sub{color:var(--muted);font-size:.82rem}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .st{background:var(--surface-2);border:1px solid var(--line);border-radius:15px;padding:11px 13px}
+  .st .n{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:1.3rem;line-height:1}
+  .st .l{font-size:.66rem;color:var(--muted);margin-top:4px}
+  .now-card{margin-top:11px;background:var(--grad);border-radius:15px;padding:12px 14px;color:#fff}
+  .now-card .k{font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+  .now-card .v{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:.9rem;margin-top:3px}
+
+  .slide h4{font-family:"Plus Jakarta Sans",sans-serif;font-weight:700;font-size:1.05rem;margin:4px 2px 12px}
+  .row{display:flex;align-items:center;gap:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:15px;padding:10px 12px;margin-bottom:9px}
+  .row .ic{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center}
+  .row .ic svg{width:20px;height:20px;color:#fff}
+  .row .t{flex:1;min-width:0}
+  .row .t .a{font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:.86rem}
+  .row .t .b{font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .open{font-family:"JetBrains Mono",monospace;font-size:.6rem;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:3px 9px}
+  .chipwrap{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:.72rem;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-weight:500}
+
+  .dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:6}
+  .dots button{width:7px;height:7px;border-radius:50%;border:none;background:var(--line);cursor:pointer;padding:0;transition:.25s}
+  .dots button.on{background:var(--accent);width:20px;border-radius:20px}
+
+  /* ===== SECTIONS ===== */
+  section{padding:52px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.55rem,4vw,2.2rem)}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .app{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);transition:transform .2s}
+  .app:hover{transform:translateY(-4px)}
+  .app-top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+  .app-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+  .app-icon svg{width:26px;height:26px;color:#fff}
+  .app h3{font-size:1.08rem}
+  .app .kind{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted)}
+  .app p{font-size:.9rem;color:var(--muted);margin-bottom:13px}
+  .store-row{display:flex;gap:8px;flex-wrap:wrap}
+  .store{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:6px 10px;display:inline-flex;align-items:center;gap:6px;transition:.18s}
+  .store:hover{color:var(--accent);border-color:var(--accent)}
+  .store svg{width:12px;height:12px}
+
+  .timeline{display:flex;flex-direction:column}
+  .job{display:grid;grid-template-columns:140px 1fr;gap:26px;padding:24px 0;border-top:1px solid var(--line)}
+  .job:first-child{border-top:none}
+  .job .when{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted)}
+  .job .when .now{color:var(--accent)}
+  .job h3{font-size:1.2rem}
+  .job .grow{color:var(--accent);font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;font-size:.9rem;margin:2px 0 11px}
+  .job .grow .arw{color:var(--muted-dim);margin:0 5px}
+  .job p{color:var(--muted);font-size:.94rem;margin-bottom:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+  @media(max-width:600px){.job{grid-template-columns:1fr;gap:6px}.job .when{color:var(--muted-dim)}}
+
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+  .skill-card h3{font-family:"JetBrains Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:13px;font-weight:500}
+  .skill-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px}
+  .skill-card li{font-size:.84rem;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:6px 11px}
+
+  .chat{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:11px}
+  .bubble{padding:13px 17px;border-radius:20px;font-size:.96rem;max-width:80%;box-shadow:var(--shadow-sm)}
+  .bubble.inb{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+  .bubble.out{background:var(--grad);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+  .chat-actions{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:20px}
+  .contact-loc{text-align:center;color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:.78rem;margin-top:22px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .contact-loc svg{width:14px;height:14px;color:var(--accent)}
+
+  footer{text-align:center;color:var(--muted-dim);font-size:.8rem;padding:24px 0 8px}
+
+  /* ===== PERSONAL PROJECTS ===== */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+  .proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);transition:transform .2s}
+  .proj:hover{transform:translateY(-4px)}
+  .proj-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:13px}
+  .proj-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+  .proj-icon svg{width:25px;height:25px;color:#fff}
+  .proj-head .meta{flex:1;min-width:0}
+  .proj h3{font-size:1.2rem}
+  .proj .role{font-family:"JetBrains Mono",monospace;font-size:.71rem;color:var(--muted);margin-top:2px}
+  .proj .badge{font-family:"JetBrains Mono",monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:4px 10px;white-space:nowrap;flex:none}
+  .proj p{color:var(--muted);font-size:.94rem;margin-bottom:15px}
+  .proj p b{color:var(--ink);font-weight:600}
+
+  /* ===== FLOATING TAB BAR ===== */
+  .tabbar{
+    position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;
+    display:flex;gap:4px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px);
+    border:1px solid var(--line);border-radius:22px;padding:7px;box-shadow:var(--shadow);
+  }
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 14px;border-radius:15px;color:var(--muted);font-size:.6rem;font-family:"Plus Jakarta Sans",sans-serif;font-weight:600;transition:.2s}
+  .tabbar a svg{width:20px;height:20px}
+  .tabbar a:hover{color:var(--ink);background:var(--surface-2)}
+  .tabbar a.active{color:var(--accent);background:var(--surface-2)}
+  @media(max-width:420px){.tabbar a{padding:8px 11px}.tabbar a span{display:none}}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .slide{position:relative;opacity:1;transform:none;pointer-events:auto}
+    .slide:not(.active){display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="intro">
+      <span class="eyebrow">// Mobile engineer · shipping since 2015</span>
+      <h1>Phan Nhật Quang</h1>
+      <div class="role">Senior Flutter Developer <span class="g">&amp;</span> Mobile Team Lead</div>
+      <p>I design and ship <b>cross-platform apps</b> that people actually use — retail banking, fintech, healthcare, and games. Flutter, Bloc, Clean Architecture, and a habit of leading teams to the finish line.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:nquangphan@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Get in touch
+        </a>
+        <a class="btn btn-ghost" href="#shipped">See my apps</a>
+      </div>
+    </div>
+
+    <div class="phone-col">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="icons">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 16h3v4H2zM7 12h3v8H7zM12 8h3v12h-3zM17 4h3v16h-3z"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10v4"/><rect x="4" y="9" width="11" height="6" rx="1" fill="currentColor" stroke="none"/></svg>
+            </span>
+          </div>
+
+          <div class="slides">
+            <div class="slide active" data-i="0">
+              <div class="avatar">PQ</div>
+              <div class="s-name">Phan Nhật Quang</div>
+              <div class="s-sub">Senior Flutter Developer</div>
+              <div class="stat-grid">
+                <div class="st"><div class="n">10+</div><div class="l">years mobile</div></div>
+                <div class="st"><div class="n">6+</div><div class="l">years Flutter</div></div>
+                <div class="st"><div class="n">10+</div><div class="l">apps shipped</div></div>
+                <div class="st"><div class="n">2+</div><div class="l">years leading</div></div>
+              </div>
+              <div class="now-card">
+                <div class="k">Currently</div>
+                <div class="v">Building retail digital banking @ ITECH</div>
+              </div>
+            </div>
+
+            <div class="slide" data-i="1">
+              <h4>Shipped apps</h4>
+              <div class="row">
+                <div class="ic" style="background:linear-gradient(145deg,#10B981,#0EA5E9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M5 10 12 4l7 6M6 10v11M18 10v11M10 10v11M14 10v11"/></svg></div>
+                <div class="t"><div class="a">iBank KH</div><div class="b">retail digital banking</div></div>
+                <span class="open">LIVE</span>
+              </div>
+              <div class="row">
+                <div class="ic" style="background:linear-gradient(145deg,#1FB6A6,#2563EB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h14l-3-3M21 16H7l3 3"/></svg></div>
+                <div class="t"><div class="a">Transwap</div><div class="b">fintech · currency exchange</div></div>
+                <span class="open">LIVE</span>
+              </div>
+              <div class="row">
+                <div class="ic" style="background:linear-gradient(145deg,#F5B851,#F26D5B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/></svg></div>
+                <div class="t"><div class="a">Ticketbox</div><div class="b">events &amp; ticketing</div></div>
+                <span class="open">LIVE</span>
+              </div>
+              <div class="row">
+                <div class="ic" style="background:linear-gradient(145deg,#7C8CF8,#3B2CC9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-4.5A3 3 0 0 1 9.3 9.5h5.4a3 3 0 0 1 2.8 2L19 16M4 16h16"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div>
+                <div class="t"><div class="a">Asphalt 9: Legends</div><div class="b">gameloft · racing</div></div>
+                <span class="open">LIVE</span>
+              </div>
+            </div>
+
+            <div class="slide" data-i="2">
+              <h4>My stack</h4>
+              <div class="chipwrap">
+                <span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Bloc</span>
+                <span class="chip">Clean Arch</span><span class="chip">Firebase</span><span class="chip">RESTful API</span>
+                <span class="chip">CI/CD</span><span class="chip">App Center</span><span class="chip">CodeMagic</span>
+                <span class="chip">Native (Java/Kotlin)</span><span class="chip">C++</span><span class="chip">GraphQL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dots">
+            <button class="on" data-go="0" aria-label="Home screen"></button>
+            <button data-go="1" aria-label="Apps screen"></button>
+            <button data-go="2" aria-label="Stack screen"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== SHIPPED ===== -->
+<section id="shipped">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// Live on the stores</span>
+      <h2>Apps I've shipped</h2>
+    </div>
+    <div class="apps">
+      <div class="app reveal">
+        <div class="app-top">
+          <div class="app-icon" style="background:linear-gradient(145deg,#10B981,#0EA5E9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M5 10 12 4l7 6M6 10v11M18 10v11M10 10v11M14 10v11"/></svg></div>
+          <div><h3>iBank KH</h3><div class="kind">itech · retail digital banking</div></div>
+        </div>
+        <p>Retail digital banking app I build at ITECH — onboarding, eKYC, fund transfer, fixed deposits, bill payment, and account management, with automated testing for critical flows.</p>
+        <div class="store-row">
+          <a class="store" href="https://play.google.com/store/search?q=ibank%20kh&c=apps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l16.5 9L3 21z"/></svg>Google Play</a>
+          <a class="store" href="https://apps.apple.com/kn/app/ibank-kh/id6759181803" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c-1.3.1-2.8.9-3.7 2-.8.9-1.5 2.4-1.2 3.7 1.4.1 2.9-.7 3.7-1.8.8-1 1.4-2.4 1.2-3.9zM19 17c-.6 1.3-1.3 2.6-2.4 3.6-.9.9-2 .9-3 .5-1-.5-2-.5-3.1 0-1.3.6-2 .4-2.9-.5C4 18 3 13 5 10.4c1-1.3 2.5-2 4-1.4 1 .4 1.9.4 2.9 0 1.7-.6 3.5.1 4.6 1.6-2.7 1.7-2.3 5.7 1 6.4z"/></svg>App Store</a>
+        </div>
+      </div>
+
+      <div class="app reveal">
+        <div class="app-top">
+          <div class="app-icon" style="background:linear-gradient(145deg,#1FB6A6,#2563EB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h14l-3-3M21 16H7l3 3"/></svg></div>
+          <div><h3>Transwap</h3><div class="kind">fintech · fx &amp; global accounts</div></div>
+        </div>
+        <p>Cross-platform currency exchange and international financial accounts. Led the mobile team and shipped the Global Account feature.</p>
+        <div class="store-row">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.transwap.luna&hl=en_US" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l16.5 9L3 21z"/></svg>Google Play</a>
+          <a class="store" href="https://apps.apple.com/kn/app/transwap/id1564013302" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c-1.3.1-2.8.9-3.7 2-.8.9-1.5 2.4-1.2 3.7 1.4.1 2.9-.7 3.7-1.8.8-1 1.4-2.4 1.2-3.9zM19 17c-.6 1.3-1.3 2.6-2.4 3.6-.9.9-2 .9-3 .5-1-.5-2-.5-3.1 0-1.3.6-2 .4-2.9-.5C4 18 3 13 5 10.4c1-1.3 2.5-2 4-1.4 1 .4 1.9.4 2.9 0 1.7-.6 3.5.1 4.6 1.6-2.7 1.7-2.3 5.7 1 6.4z"/></svg>App Store</a>
+        </div>
+      </div>
+
+      <div class="app reveal">
+        <div class="app-top">
+          <div class="app-icon" style="background:linear-gradient(145deg,#F5B851,#F26D5B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4z"/></svg></div>
+          <div><h3>Ticketbox</h3><div class="kind">events &amp; ticketing</div></div>
+        </div>
+        <p>Event ticketing app built with native Android (Java) and a GraphQL backend.</p>
+        <div class="store-row">
+          <a class="store" href="https://play.google.com/store/apps/details?id=ticketbox.event.user&hl=vi&gl=US" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l16.5 9L3 21z"/></svg>Google Play</a>
+          <a class="store" href="https://apps.apple.com/vn/app/ticketbox/id1041900498?l=vi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c-1.3.1-2.8.9-3.7 2-.8.9-1.5 2.4-1.2 3.7 1.4.1 2.9-.7 3.7-1.8.8-1 1.4-2.4 1.2-3.9zM19 17c-.6 1.3-1.3 2.6-2.4 3.6-.9.9-2 .9-3 .5-1-.5-2-.5-3.1 0-1.3.6-2 .4-2.9-.5C4 18 3 13 5 10.4c1-1.3 2.5-2 4-1.4 1 .4 1.9.4 2.9 0 1.7-.6 3.5.1 4.6 1.6-2.7 1.7-2.3 5.7 1 6.4z"/></svg>App Store</a>
+        </div>
+      </div>
+
+      <div class="app reveal">
+        <div class="app-top">
+          <div class="app-icon" style="background:linear-gradient(145deg,#7C8CF8,#3B2CC9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-4.5A3 3 0 0 1 9.3 9.5h5.4a3 3 0 0 1 2.8 2L19 16M4 16h16"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div>
+          <div><h3>Asphalt 9: Legends</h3><div class="kind">gameloft · racing</div></div>
+        </div>
+        <p>Gameloft's flagship racing title. On the publishing team handling in-game ads, social SDKs, and Android stability.</p>
+        <div class="store-row">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.gameloft.android.ANMP.GloftA9HM&hl=vi&gl=US" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l16.5 9L3 21z"/></svg>Google Play</a>
+          <a class="store" href="https://apps.apple.com/vn/app/asphalt-9-legends/id805603214?l=vi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c-1.3.1-2.8.9-3.7 2-.8.9-1.5 2.4-1.2 3.7 1.4.1 2.9-.7 3.7-1.8.8-1 1.4-2.4 1.2-3.9zM19 17c-.6 1.3-1.3 2.6-2.4 3.6-.9.9-2 .9-3 .5-1-.5-2-.5-3.1 0-1.3.6-2 .4-2.9-.5C4 18 3 13 5 10.4c1-1.3 2.5-2 4-1.4 1 .4 1.9.4 2.9 0 1.7-.6 3.5.1 4.6 1.6-2.7 1.7-2.3 5.7 1 6.4z"/></svg>App Store</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSONAL PROJECTS ===== -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">// Built on my own</span>
+      <h2>Personal projects</h2>
+    </div>
+    <div class="projects">
+
+      <div class="proj reveal">
+        <div class="proj-head">
+          <div class="proj-icon" style="background:linear-gradient(145deg,#EC4899,#8B5CF6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-4 7 4v11M9.5 21v-5h5v5M12 6V3.5"/></svg></div>
+          <div class="meta"><h3>Kidy School</h3><div class="role">solo · product + Flutter (mobile + web)</div></div>
+          <span class="badge">Live</span>
+        </div>
+        <p>An all-in-one preschool platform connecting <b>admins, teachers, and parents</b> — replacing the Zalo + Excel + paper patchwork most Vietnamese preschools run on. Attendance, parent communication, photo albums, leave requests, medication tracking, and assessments in one app. The differentiator is <b>built-in camera viewing</b>: parents watch their child inside the app, gated so it only unlocks after check-in, with a Flutter Web admin portal for management.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Flutter Web</span><span class="tag">Bloc</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">Firebase</span><span class="tag">RTSP camera</span></div>
+        <div class="store-row" style="margin-top:14px">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.twop.kidy_school" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l16.5 9L3 21z"/></svg>Google Play</a>
+          <a class="store" href="https://apps.apple.com/us/app/kidy-school/id6587577623" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c-1.3.1-2.8.9-3.7 2-.8.9-1.5 2.4-1.2 3.7 1.4.1 2.9-.7 3.7-1.8.8-1 1.4-2.4 1.2-3.9zM19 17c-.6 1.3-1.3 2.6-2.4 3.6-.9.9-2 .9-3 .5-1-.5-2-.5-3.1 0-1.3.6-2 .4-2.9-.5C4 18 3 13 5 10.4c1-1.3 2.5-2 4-1.4 1 .4 1.9.4 2.9 0 1.7-.6 3.5.1 4.6 1.6-2.7 1.7-2.3 5.7 1 6.4z"/></svg>App Store</a>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="proj-head">
+          <div class="proj-icon" style="background:linear-gradient(145deg,#F59E0B,#EA580C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 18v-3a6 6 0 0 1 12 0v3M9.5 9V6h5v3"/></svg></div>
+          <div class="meta"><h3>Nhà Thầu Số</h3><div class="role">solo · product + full-stack</div></div>
+          <span class="badge">Live</span>
+        </div>
+        <p>A mobile-first ops tool for small construction firms (5–50 people) running 20+ sites over Zalo and memory. One <b>company-wide Kanban</b> with fluid assignment — any active worker can be handed a task on any site — plus material-expense approvals and a dashboard showing <b>which sites are profitable</b>, all designed for non-tech crews in 3 taps. Voice-to-text on every field; multi-tenant backend with row-level security. A Phase 2 module turns each site into a built-in chat that replaces Zalo groups.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Bloc</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">Multi-tenant</span><span class="tag">Kanban</span><span class="tag">Speech-to-text</span><span class="tag">Patrol E2E</span></div>
+        <div class="store-row" style="margin-top:14px">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.bip.constructionflow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l16.5 9L3 21z"/></svg>Google Play</a>
+          <a class="store" href="https://apps.apple.com/us/app/nh%C3%A0-th%E1%BA%A7u-s%E1%BB%91/id6761102021" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c-1.3.1-2.8.9-3.7 2-.8.9-1.5 2.4-1.2 3.7 1.4.1 2.9-.7 3.7-1.8.8-1 1.4-2.4 1.2-3.9zM19 17c-.6 1.3-1.3 2.6-2.4 3.6-.9.9-2 .9-3 .5-1-.5-2-.5-3.1 0-1.3.6-2 .4-2.9-.5C4 18 3 13 5 10.4c1-1.3 2.5-2 4-1.4 1 .4 1.9.4 2.9 0 1.7-.6 3.5.1 4.6 1.6-2.7 1.7-2.3 5.7 1 6.4z"/></svg>App Store</a>
+        </div>
+      </div>
+
+      <div class="proj reveal">
+        <div class="proj-head">
+          <div class="proj-icon" style="background:linear-gradient(145deg,#14B8A6,#22C55E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14" r="1.1" fill="currentColor"/></svg></div>
+          <div class="meta"><h3>Sổ Gạo</h3><div class="role">solo · product + Flutter</div></div>
+          <span class="badge">Live</span>
+        </div>
+        <p>A <b>privacy-first</b> expense tracker built on one idea: people quit tracking because apps are slow. Entry takes <b>3 taps under 5 seconds</b>, and everything lives <b>100% on-device</b> — no cloud, no accounts. I later added an AI voice assistant: speak an expense in Vietnamese ("ăn phở hết 65 ngàn") and OpenAI parses it into a categorized transaction — using the user's own API key so data stays private.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">Bloc</span><span class="tag">Local-first</span><span class="tag">OpenAI</span><span class="tag">Speech-to-text</span><span class="tag">Privacy-first</span></div>
+        <div class="store-row" style="margin-top:14px">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.bip.mymoney" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3l16.5 9L3 21z"/></svg>Google Play</a>
+          <a class="store" href="https://apps.apple.com/us/app/s%E1%BB%95-g%E1%BA%A1o/id6759653765" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 2c-1.3.1-2.8.9-3.7 2-.8.9-1.5 2.4-1.2 3.7 1.4.1 2.9-.7 3.7-1.8.8-1 1.4-2.4 1.2-3.9zM19 17c-.6 1.3-1.3 2.6-2.4 3.6-.9.9-2 .9-3 .5-1-.5-2-.5-3.1 0-1.3.6-2 .4-2.9-.5C4 18 3 13 5 10.4c1-1.3 2.5-2 4-1.4 1 .4 1.9.4 2.9 0 1.7-.6 3.5.1 4.6 1.6-2.7 1.7-2.3 5.7 1 6.4z"/></svg>App Store</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">// Where I've built</span><h2>Experience</h2></div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="when">Aug 2024 — <span class="now">Now</span></div>
+        <div>
+          <h3>ITECH</h3>
+          <div class="grow">Senior Flutter Developer <span class="arw">→</span> Active Leader</div>
+          <p>Building <b>iBank KH</b>, a large-scale retail digital banking app, end to end — Customer Onboarding, eKYC, Fund Transfer, Fixed Deposit, Bill Payment, and Account Management. Introduced automated testing for critical flows; promoted to Active Leader within six months. Team of 10.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Bloc</span><span class="tag">Clean Architecture</span><span class="tag">eKYC</span><span class="tag">Automated testing</span></div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">Jul 2021 — Jun 2024</div>
+        <div>
+          <h3>Transwap Vietnam</h3>
+          <div class="grow">Senior Mobile Developer <span class="arw">→</span> Mobile Team Lead</div>
+          <p>Cross-platform fintech for currency exchange and global accounts. Refactored from MVP to Bloc + Clean Architecture, set up CI/CD with App Center and CodeMagic, and led a four-person team to ship the Global Account feature.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">CI/CD</span><span class="tag">App Center</span><span class="tag">CodeMagic</span><span class="tag">Team lead</span></div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">Nov 2022 — Jul 2023</div>
+        <div>
+          <h3>Pulse TCM</h3>
+          <div class="grow">Senior Mobile Developer</div>
+          <p>Healthcare booking app for scheduling doctor appointments — text, direct call, and clinic visits. Integrated the Zoom SDK for calls and WebSockets for chat, built with Bloc and Clean Architecture.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Zoom SDK</span><span class="tag">WebSockets</span><span class="tag">OpenAPI Gen</span></div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">Mar 2020 — Jun 2021</div>
+        <div>
+          <h3>Xoontec Vietnam</h3>
+          <div class="grow">Mobile Developer <span class="arw">→</span> Mobile Leader</div>
+          <p>Document-scanning app using a native OpenCV plugin, an AI camera project (license-plate &amp; mask detection over CCTV), and a real-time chat app with SignalR and offline support via Hive. Migrated a native codebase to Flutter in three weeks.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Native plugins</span><span class="tag">OpenCV</span><span class="tag">SignalR</span><span class="tag">Hive</span></div>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">Dec 2015 — 2019</div>
+        <div>
+          <h3>Gameloft Vietnam</h3>
+          <div class="grow">Junior Programmer <span class="arw">→</span> Senior Programmer</div>
+          <p>Game development in C++ and Java across Android and win32. Worked on Asphalt 9: Legends (publishing, in-game ads, social SDKs), plus performance optimization and ports to constrained devices like Tizen and set-top boxes.</p>
+          <div class="tags"><span class="tag">C++</span><span class="tag">Java</span><span class="tag">Android</span><span class="tag">Performance</span><span class="tag">Firebase</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">// The toolkit</span><h2>What I work with</h2></div>
+    <div class="skill-grid">
+      <div class="skill-card reveal"><h3>Languages</h3><ul><li>Dart</li><li>C++</li><li>Java</li><li>Kotlin</li><li>Objective-C</li></ul></div>
+      <div class="skill-card reveal"><h3>Frameworks &amp; Architecture</h3><ul><li>Flutter</li><li>Bloc</li><li>Clean Architecture</li><li>MVVM</li><li>Provider / Riverpod</li></ul></div>
+      <div class="skill-card reveal"><h3>Backend &amp; Services</h3><ul><li>RESTful APIs</li><li>Firebase</li><li>GraphQL</li><li>SignalR</li><li>Hive</li><li>Zoom SDK</li></ul></div>
+      <div class="skill-card reveal"><h3>Tooling &amp; Delivery</h3><ul><li>Git</li><li>App Center</li><li>CodeMagic</li><li>TestFlight</li><li>Jira</li><li>OpenAPI Generator</li></ul></div>
+      <div class="skill-card reveal"><h3>Leadership</h3><ul><li>Requirement breakdown</li><li>Estimation</li><li>Code review</li><li>Mentoring</li></ul></div>
+      <div class="skill-card reveal"><h3>Domains</h3><ul><li>Retail banking</li><li>Fintech</li><li>Healthcare</li><li>Games</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;text-align:center;flex-direction:column;align-items:center">
+      <span class="eyebrow">// Open to new roles</span><h2>Let's talk</h2>
+    </div>
+    <div class="chat reveal">
+      <div class="bubble inb">Hey — are you open to new Flutter roles?</div>
+      <div class="bubble out">Yes. Remote, hybrid, or on-site — let's build something good together.</div>
+      <div class="bubble inb">Perfect. How do I reach you?</div>
+    </div>
+    <div class="chat-actions reveal">
+      <a class="btn btn-primary" href="mailto:nquangphan@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        nquangphan@gmail.com
+      </a>
+      <a class="btn btn-ghost" href="tel:+84982774446">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 18v2a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg>
+        0982 774 446
+      </a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/phan-nh%E1%BA%ADt-quang-b57a8110a/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.5a2.5 2.5 0 0 0-.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.3 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4-.03-3.2-1.95-3.2-1.96 0-2.26 1.53-2.26 3.1V21H9z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn btn-ghost" href="https://zalo.me/0982774446" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 20.5l1.4-4.3A8 8 0 1 1 21 12z"/><path d="M9 9.5h4l-4 4h4" stroke-width="1.7"/></svg>
+        Zalo
+      </a>
+    </div>
+    <div class="contact-loc reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      Di An, Binh Duong · Ho Chi Minh City
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Phan Nhật Quang — Senior Flutter Developer</div></footer>
+
+<!-- ===== FLOATING TAB BAR ===== -->
+<nav class="tabbar" id="tabbar">
+  <a href="#home" class="active" data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></a>
+  <a href="#shipped" data-sec="shipped"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Apps</span></a>
+  <a href="#projects" data-sec="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg><span>Projects</span></a>
+  <a href="#work" data-sec="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Work</span></a>
+  <a href="#skills" data-sec="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg><span>Stack</span></a>
+  <a href="#contact" data-sec="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg><span>Chat</span></a>
+</nav>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  const dots=[...document.querySelectorAll('.dots button')];
+  let idx=0, timer;
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function go(i){
+    idx=i;
+    slides.forEach((s,n)=>s.classList.toggle('active',n===i));
+    dots.forEach((d,n)=>d.classList.toggle('on',n===i));
+  }
+  dots.forEach((d,n)=>d.addEventListener('click',()=>{go(n);restart();}));
+  function restart(){ if(reduce)return; clearInterval(timer); timer=setInterval(()=>go((idx+1)%slides.length),3200); }
+  if(!reduce) restart();
+
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const secs=['home','shipped','projects','work','skills','contact'].map(id=>document.getElementById(id));
+  const tabs=[...document.querySelectorAll('.tabbar a')];
+  const so=new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ const id=e.target.id;
+      tabs.forEach(t=>t.classList.toggle('active',t.dataset.sec===id)); } });
+  },{threshold:.5});
+  secs.forEach(s=>s&&so.observe(s));
+</script>
+</body>
+</html>
